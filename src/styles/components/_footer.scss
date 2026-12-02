@@ -10,12 +10,12 @@ footer a:hover { color: var(--white); }
 .newsletter__email-row input { min-width: 0; padding: 12px; border: 1px solid var(--color-border); background: var(--white); }
 .newsletter__email-row input:focus { outline: 2px solid var(--color-teal); border-color: var(--color-teal); }
 .newsletter__email-row input:user-invalid { border-color: var(--color-accent); }
-[id="email-error"] { display: none; color: var(--color-accent); margin-top: 6px; }
-form:has([id="email"]:user-invalid) [id="email-error"] { display: block; }
+.newsletter__error { display: none; color: var(--color-accent); margin-top: 6px; }
+form:has(.newsletter__input:user-invalid) .newsletter__error { display: block; }
 .newsletter__consent { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
-[id="subscribed"] { display: none; color: var(--color-teal); }
-[id="subscribed"]:target { display: block; }
-.newsletter:has([id="subscribed"]:target) form { display: none; }
+.newsletter__success { display: none; color: var(--color-teal); }
+.newsletter__success:target { display: block; }
+.newsletter:has(.newsletter__success:target) form { display: none; }
 .footer__bottom { border-top: 1px solid var(--color-text); margin-top: 32px; padding-top: 24px; display: flex; flex-direction: column-reverse; align-items: center; gap: 16px; text-align: center; }
 @include mq(md) {
 .footer__top { flex-direction: row; }

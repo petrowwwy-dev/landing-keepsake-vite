@@ -9,4 +9,4 @@
 @include mq(lg) {
 .services { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
-[id="about"] { padding-bottom: 0; }
+.about { padding-bottom: 0; }
