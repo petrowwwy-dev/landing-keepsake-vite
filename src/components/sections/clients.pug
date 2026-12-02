@@ -3,29 +3,19 @@ section(class="section container")
     | Clients & kind words
   p(class="section-intro")
     | Some of the teams that trust us with their brands and digital products.
-  div(class="clients")
-    span
-      | NORDLY
-    span
-      | Halcyon
-    span
-      | ARCO
-    span
-      | pinewood
-    span
-      | VELA
-    span
-      | ostra
+  div.clients
+    each client in clients
+      span.clients__name= client
   div(class="testimonial")
-    span(class="quote")
+    span(class="testimonial__quote")
       | “
     blockquote
       | Keepsake turned a vague brief into a visual system our whole team could rally around. Their process was clear, collaborative and genuinely enjoyable.
-    div(class="avatar")
+    div(class="testimonial__avatar")
       | OM
     strong
       | Olena Marchenko
     p
       | Marketing Lead, Nordly
-    div(class="dots" aria-label="Slide 1 of 3")
+    div(class="testimonial__dots" aria-label="Slide 1 of 3")
       | ● ○ ○

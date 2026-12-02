@@ -1,21 +1,5 @@
-section(class="container stats" aria-label="Statistics")
-  div
-    strong
-      | 120+
-    p
-      | Projects done
-  div
-    strong
-      | 8
-    p
-      | Years in craft
-  div
-    strong
-      | 64
-    p
-      | Happy clients
-  div
-    strong
-      | 15
-    p
-      | Design awards
+section.container.stats(aria-label="Statistics")
+  each stat in stats
+    div.stats__item
+      strong.stats__value= stat.value
+      p.stats__label= stat.label

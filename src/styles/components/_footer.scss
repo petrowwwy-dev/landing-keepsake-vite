@@ -1,7 +1,28 @@
-.footer {
-  background: var(--color-secondary);
-  color: white;
-  text-align: center;
-  padding: 1rem;
-  font-size: 0.9rem;
+@use "../abstracts" as *;
+footer { background: var(--color-footer); color: var(--color-muted); padding-block: 40px 24px; }
+footer h3 { color: var(--white); margin-bottom: 14px; }
+.footer__top { display: flex; flex-direction: column; gap: 32px; }
+.newsletter { order: -1; }
+.footer__links { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.footer__links a { display: block; margin: 6px 0; }
+footer a:hover { color: var(--white); }
+.newsletter__email-row { display: flex; flex-direction: column; gap: 8px; }
+.newsletter__email-row input { min-width: 0; padding: 12px; border: 1px solid var(--color-border); background: var(--white); }
+.newsletter__email-row input:focus { outline: 2px solid var(--color-teal); border-color: var(--color-teal); }
+.newsletter__email-row input:user-invalid { border-color: var(--color-accent); }
+[id="email-error"] { display: none; color: var(--color-accent); margin-top: 6px; }
+form:has([id="email"]:user-invalid) [id="email-error"] { display: block; }
+.newsletter__consent { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+[id="subscribed"] { display: none; color: var(--color-teal); }
+[id="subscribed"]:target { display: block; }
+.newsletter:has([id="subscribed"]:target) form { display: none; }
+.footer__bottom { border-top: 1px solid var(--color-text); margin-top: 32px; padding-top: 24px; display: flex; flex-direction: column-reverse; align-items: center; gap: 16px; text-align: center; }
+@include mq(md) {
+.footer__top { flex-direction: row; }
+.footer__links,.newsletter { flex: 1; min-width: 0; }
+.newsletter { order: 0; }
+.newsletter__email-row { flex-direction: row; }
+.newsletter__email-row input { flex: 1; }
+.footer__bottom { flex-direction: row; justify-content: space-between; }
 }
+.newsletter > p { margin-bottom: 14px; }

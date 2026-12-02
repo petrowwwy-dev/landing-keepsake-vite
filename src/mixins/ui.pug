@@ -1,5 +1,5 @@
 mixin btn(label, href, secondary=false)
-  a.button(class={secondary: secondary} href=href)&attributes(attributes)
+  a.button(class={'button--secondary': secondary} href=href)&attributes(attributes)
     if block
       block
     else
@@ -21,10 +21,10 @@ mixin picture(image, alt, width, height, eager=false)
     img(src=root + '-640.jpeg' alt=alt width=width height=height loading=eager ? undefined : "lazy" decoding="async")&attributes(attributes)
 mixin work-card(work)
   article.work(data-category=work.category)
-    a(href="#contact")
+    a.work__link(href="#contact")
       +picture(work.image, work.title, 715, 564)
-      span.overlay
-        span.plus +
-        strong= work.title
-        span.line
-        small= work.category.charAt(0).toUpperCase() + work.category.slice(1)
+      span.work__overlay
+        span.work__plus +
+        strong.work__title= work.title
+        span.work__line
+        small.work__category= work.category.charAt(0).toUpperCase() + work.category.slice(1)

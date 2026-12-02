@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+@include mq(md) {
+:root { --container-padding: 40px; --section-spacing: 72px; }
+}
+@include mq(lg) {
+:root { --container-padding: 90px; --section-spacing: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+}
+@include mq(lg) {
+:root { --header-height: var(--header-desktop); }
+}

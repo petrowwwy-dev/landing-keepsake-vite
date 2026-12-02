@@ -1,5 +1,5 @@
 header(class="header")
-  div(class="container header-inner")
+  div(class="container header__inner")
     a(class="logo" href="#home")
       span
         | K
@@ -7,22 +7,22 @@ header(class="header")
     nav(class="navigation" aria-label="Main navigation")
       each item, i in navigation
         a(href=item.href aria-current=i === 0 ? "page" : undefined)= item.label
-      a(class="button heart" href="#portfolio" aria-label="Favourites")
+      a(class="button button--heart" href="#portfolio" aria-label="Favourites")
         +icon("heart")
     button(class="burger" popovertarget="mobile-menu" aria-controls="mobile-menu" aria-label="Open menu")
       span
       span
       span
   nav(id="mobile-menu" popover aria-label="Mobile navigation")
-    button(class="menu-close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu" aria-controls="mobile-menu")
+    button(class="mobile-menu__close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu" aria-controls="mobile-menu")
       | ×
     each item, i in navigation
       a(href=item.href aria-current=i === 0 ? "page" : undefined)= item.label
     a(class="button" href="#contact")
       | Contact us
-    a(class="button secondary" href="#portfolio")
+    a(class="button button--secondary" href="#portfolio")
       | Favourites
-    div(class="menu-contacts")
+    div(class="mobile-menu__contacts")
       p
         | Say hello
       p
@@ -32,13 +32,5 @@ header(class="header")
         a(href="tel:+442079460000")
           | +44 20 7946 0000
       div(class="social")
-        a(href="https://www.rssboard.org/" aria-label="RSS")
-          | rss
-        a(href="https://www.facebook.com/" aria-label="Facebook")
-          | f
-        a(href="https://twitter.com/" aria-label="Twitter")
-          | tw
-        a(href="https://dribbble.com/" aria-label="Dribbble")
-          | dr
-        a(href="https://www.pinterest.com/" aria-label="Pinterest")
-          | p
+        each item in socialLinks
+          a.social__link(href=item.href aria-label=item.label)= item.text

@@ -1,0 +1,4 @@
+@use "../abstracts" as *;
+.social { display: flex; gap: 8px; }
+.social__link,.back-top { display: grid; place-items: center; border-radius: 50%; width: 34px; height: 34px; border: 1px solid var(--color-muted); }
+.back-top { position: fixed; bottom: 16px; right: 16px; width: 44px; height: 44px; background: var(--color-accent); color: var(--white); border: 0; z-index: 9; font-size: 24px; }

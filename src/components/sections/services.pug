@@ -1,46 +1,10 @@
-section(id="about" class="section container")
-  h2
-    | What do we do
-  p(class="section-intro")
-    | We are a small team of designers and developers, crafting delightful brand identities, digital products and moving images.
-  div(class="services")
-    article
-      div(class="service-icon")
-        svg(aria-hidden="true" focusable="false" width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg")
-          rect(width="96" height="96" rx="48" fill="#F0F3F4")
-          rect(x="29" y="35" width="38" height="26" fill="#C9DCE8")
-          rect(x="29" y="35" width="38" height="26" stroke="#5F6B78" stroke-width="4")
-          rect(width="14" height="10" transform="translate(35 41)" fill="#7BC67E")
-      h3
-        | Web design
-      p
-        | Responsive sites and product pages that are clear, fast and easy to use.
-    article
-      div(class="service-icon")
-        svg(aria-hidden="true" focusable="false" width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg")
-          rect(width="96" height="96" rx="48" fill="#F0F3F4")
-          rect(x="28" y="32" width="40" height="32" rx="6" fill="#5F6B78")
-          rect(x="35" y="38" width="26" height="20" rx="3" fill="#9EC5E0")
-      h3
-        | Motion video
-      p
-        | Explainers, logo animations and simple motion pieces for digital campaigns.
-    article
-      div(class="service-icon")
-        svg(aria-hidden="true" focusable="false" width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg")
-          rect(width="96" height="96" rx="48" fill="#F0F3F4")
-          rect(width="22" height="20" transform="translate(37 31)" fill="#F4C542")
-          rect(x="27" y="47" width="42" height="18" rx="3" fill="#7A8590")
-      h3
-        | Print design
-      p
-        | Posters, packaging and stationery systems with a thoughtful visual direction.
-    article
-      div(class="service-icon")
-        svg(aria-hidden="true" focusable="false" width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg")
-          rect(width="96" height="96" rx="48" fill="#F0F3F4")
-          path(d="M48 63.3L45.535 61.09C36.78 53.27 31 48.17 31 42.05C31 36.95 35.08 32.7 40.35 32.7C43.24 32.7 46.13 34.06 48 36.27C49.87 34.06 52.76 32.7 55.65 32.7C60.92 32.7 65 36.95 65 42.05C65 48.17 59.22 53.27 50.465 61.09L48 63.3Z" fill="#F95858")
-      h3
-        | Illustration
-      p
-        | Custom illustrations and icon sets that add warmth and personality.
+section.section.container(id="about")
+  h2 What do we do
+  p.section-intro We are a small team of designers and developers, crafting delightful brand identities, digital products and moving images.
+  div.services
+    each service in services
+      article
+        div.services__icon
+          +service-icon(service.icon)
+        h3.services__title= service.title
+        p= service.description

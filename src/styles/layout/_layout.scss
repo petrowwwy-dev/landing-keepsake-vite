@@ -1,0 +1,4 @@
+@use "../abstracts" as *;
+.container { width: min(calc(100% - 2 * var(--container-padding)), var(--container-width)); margin-inline: auto; }
+.section { padding-block: var(--section-spacing); }
+.section-intro { margin: -6px 0 24px; color: var(--color-text); max-width: 1100px; }
