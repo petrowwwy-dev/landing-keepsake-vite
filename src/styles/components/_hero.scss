@@ -1,16 +1,51 @@
-@use "../abstracts" as *;
-.hero { background: var(--color-bg-light); padding-block: var(--section-spacing); }
-.hero h1 { font-size: rem(26); font-weight: 300; line-height: 1.25; text-transform: uppercase; letter-spacing: 3px; max-width: 100%; }
-.hero p { margin: 18px 0 26px; }
-.actions { display: flex; flex-direction: column; gap: 12px; }
+@use '../abstracts' as *;
+
+.hero {
+  background: var(--color-bg-light);
+  padding-block: var(--section-spacing);
+}
+
+.hero h1 {
+  font-size: rem(26);
+  font-weight: 300;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  max-width: 100%;
+}
+
+.hero p {
+  margin: 18px 0 26px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 @include mq(md) {
-.hero h1 { font-size: 32px; }
-.actions { flex-direction: row; }
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .actions {
+    flex-direction: row;
+  }
 }
+
 @include mq(lg) {
-.hero h1 { font-size: 40px; }
+  .hero h1 {
+    font-size: 40px;
+  }
 }
+
 @include mq(lg) {
-.hero { padding-block: var(--hero-desktop-padding); }
-.hero p { margin: 14px 0 24px; }
+  .hero {
+    padding-block: var(--hero-desktop-padding);
+  }
+
+  .hero p {
+    margin: 14px 0 24px;
+  }
 }

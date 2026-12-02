@@ -1,10 +1,10 @@
-section.section.container.about(id="about")
+section#about.section.container.about
   h2 What do we do
   p.section-intro We are a small team of designers and developers, crafting delightful brand identities, digital products and moving images.
-  div.services
+  .services
     each service in services
       article
-        div.services__icon
+        .services__icon
           +service-icon(service.icon)
         h3.services__title= service.title
         p= service.description

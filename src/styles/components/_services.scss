@@ -1,12 +1,46 @@
-@use "../abstracts" as *;
-.services { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; text-align: center; }
-.services__icon { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; background: var(--color-bg-light); color: var(--color-text-dark); }
-.services__icon svg { display: block; max-width: 100%; max-height: 100%; }
-.services__title { margin-bottom: 8px; }
+@use '../abstracts' as *;
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  text-align: center;
+}
+
+.services__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--color-bg-light);
+  color: var(--color-text-dark);
+}
+
+.services__icon svg {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.services__title {
+  margin-bottom: 8px;
+}
+
 @include mq(md) {
-.services__icon { width: 96px; height: 96px; }
+  .services__icon {
+    width: 96px;
+    height: 96px;
+  }
 }
+
 @include mq(lg) {
-.services { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
-.about { padding-bottom: 0; }
+
+.about {
+  padding-bottom: 0;
+}

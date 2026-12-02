@@ -1,7 +1,7 @@
-section.section.container(id="blog")
+section#blog.section.container
   h2 From the journal
   p.section-intro Notes on process, case studies and things that inspire us.
-  div.posts
+  .posts
     each post, i in posts
       article.post
         +picture('blog-' + (i + 1) + '.webp', post.title, 300, 300)

@@ -1,27 +1,50 @@
-mixin btn(label, href, secondary=false)
-  a.button(class={'button--secondary': secondary} href=href)&attributes(attributes)
+mixin btn(label, href, secondary = false)
+  a.button(class={ 'button--secondary': secondary }, href=href)&attributes(attributes)
     if block
       block
     else
       = label
 mixin icon(name)
   case name
-    when "heart"
-      svg(viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true")
-        path(d="M12 21 3 12C-2 5 7 1 12 8 17 1 26 5 21 12Z")
+    when 'heart'
+      svg(
+        viewBox='0 0 24 24',
+        width='24',
+        height='24',
+        fill='none',
+        stroke='currentColor',
+        stroke-width='1.6',
+        aria-hidden='true'
+      )
+        path(d='M12 21 3 12C-2 5 7 1 12 8 17 1 26 5 21 12Z')
     default
-      span(aria-hidden="true") +
-mixin picture(image, alt, width, height, eager=false)
+      span(aria-hidden='true') +
+mixin picture(image, alt, width, height, eager = false)
   picture
-    - const name = image.replace(/\.webp$/, '')
-    - const root = '/images/optimized/' + name
-    - const sizes = '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw'
-    source(type="image/avif" srcset=root + '-320.avif 320w, ' + root + '-640.avif 640w' sizes=sizes)
-    source(type="image/webp" srcset=root + '-320.webp 320w, ' + root + '-640.webp 640w' sizes=sizes)
-    img(src=root + '-640.jpeg' alt=alt width=width height=height loading=eager ? undefined : "lazy" decoding="async")&attributes(attributes)
+    - const name = image.replace(/\.webp$/, '');
+    - const root = '/images/optimized/' + name;
+    - const sizes = '(min-width: 1280px) 357px, (min-width: 768px) 50vw, 100vw';
+    source(
+      type='image/avif',
+      srcset=root + '-320.avif 320w, ' + root + '-640.avif 640w',
+      sizes=sizes
+    )
+    source(
+      type='image/webp',
+      srcset=root + '-320.webp 320w, ' + root + '-640.webp 640w',
+      sizes=sizes
+    )
+    img(
+      src=root + '-640.jpeg',
+      alt=alt,
+      width=width,
+      height=height,
+      loading=eager ? undefined : 'lazy',
+      decoding='async'
+    )&attributes(attributes)
 mixin work-card(work)
   article.work(data-category=work.category)
-    a.work__link(href="#contact")
+    a.work__link(href='#contact')
       +picture(work.image, work.title, 715, 564)
       span.work__overlay
         span.work__plus +

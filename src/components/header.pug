@@ -1,36 +1,45 @@
-header(class="header")
-  div(class="container header__inner")
-    a(class="logo" href="#home")
+header.header
+  .container.header__inner
+    a.logo(href='#home')
       span
         | K
       | eepsake
-    nav(class="navigation" aria-label="Main navigation")
+    nav.navigation(aria-label='Main navigation')
       each item, i in navigation
-        a(href=item.href aria-current=i === 0 ? "page" : undefined)= item.label
-      a(class="button button--heart" href="#portfolio" aria-label="Favourites")
-        +icon("heart")
-    button(class="burger" popovertarget="mobile-menu" aria-controls="mobile-menu" aria-label="Open menu")
+        a(href=item.href, aria-current=i === 0 ? 'page' : undefined)= item.label
+      a.button.button--heart(href='#portfolio', aria-label='Favourites')
+        +icon('heart')
+    button.burger(
+      popovertarget='mobile-menu',
+      aria-controls='mobile-menu',
+      aria-label='Open menu'
+    )
       span
       span
       span
-  nav.mobile-menu(id="mobile-menu" popover aria-label="Mobile navigation")
-    button(class="mobile-menu__close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu" aria-controls="mobile-menu")
+  nav#mobile-menu.mobile-menu(popover, aria-label='Mobile navigation')
+    button.mobile-menu__close(
+      popovertarget='mobile-menu',
+      popovertargetaction='hide',
+      aria-label='Close menu',
+      aria-controls='mobile-menu'
+    )
       | ×
     each item, i in navigation
-      a(href=item.href aria-current=i === 0 ? "page" : undefined)= item.label
-    a(class="button" href="#contact")
+      a(href=item.href, aria-current=i === 0 ? 'page' : undefined)= item.label
+    a.button(href='#contact')
       | Contact us
-    a(class="button button--secondary" href="#portfolio")
+    a.button.button--secondary(href='#portfolio')
       | Favourites
-    div(class="mobile-menu__contacts")
+    .mobile-menu__contacts
       p
         | Say hello
       p
-        a(href="mailto:hello@keepsake.studio")
+        a(href='mailto:hello@keepsake.studio')
           | hello@keepsake.studio
       p
-        a(href="tel:+442079460000")
+        a(href='tel:+442079460000')
           | +44 20 7946 0000
-      div(class="social")
+      .social
         each item in socialLinks
-          a.social__link(href=item.href aria-label=item.label)= item.text
+          a.social__link(href=item.href, aria-label=item.label)= item.text

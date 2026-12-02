@@ -12,7 +12,10 @@ for (const file of await readdir(source)) {
   const { width } = await sharp(input).metadata();
   for (const size of [320, 640]) {
     for (const format of ['avif', 'webp', 'jpeg']) {
-      await sharp(input).resize({ width: size }).toFormat(format).toFile(path.join(output, `${name}-${size}.${format}`));
+      await sharp(input)
+        .resize({ width: size })
+        .toFormat(format)
+        .toFile(path.join(output, `${name}-${size}.${format}`));
     }
   }
 }

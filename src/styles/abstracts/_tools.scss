@@ -1,11 +1,33 @@
-@use "sass:map";
-@use "sass:math";
-@use "tokens" as *;
-@mixin mq($bp) {
-  @media (min-width: map.get($breakpoints, $bp)) { @content; }
-}
-@function rem($px) { @return math.div($px, 16) * 1rem; }
-@mixin focus-ring($color: var(--color-teal)) { outline: 3px solid $color; outline-offset: 3px; }
-@mixin flex-center { display: flex; align-items: center; justify-content: center; }
+@use 'sass:map';
+@use 'sass:math';
+@use 'tokens' as *;
 
-@mixin visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@mixin mq($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+@mixin focus-ring($color: var(--color-teal)) {
+  outline: 3px solid $color;
+  outline-offset: 3px;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,18 +1,81 @@
-@use "../abstracts" as *;
-.work { min-width: 0; aspect-ratio: 1 / .72; 
-  &__link { display: block; position: relative; height: 100%; overflow: hidden; }
+@use '../abstracts' as *;
+
+.work {
+  min-width: 0;
+  aspect-ratio: 1 / 0.72;
+
+  &__link {
+    display: block;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
 }
-.work picture { display: block; height: 100%; }
-.work img { width: 100%; height: 100%; object-fit: cover; }
-.work__overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; background: var(--color-overlay); color: var(--white); opacity: 0; transition: opacity .2s; text-align: center; }
-.work:hover .work__overlay,.work:focus-within .work__overlay { opacity: 1; }
-.work__plus { display: grid; place-items: center; background: var(--color-teal); width: 40px; height: 40px; border-radius: 50%; font-size: 25px; }
-.work__title { font: 400 18px var(--font-heading); text-transform: uppercase; }
-.work__category { color: var(--color-teal); }
-.work__line { width: 25px; height: 2px; background: var(--color-accent); }
+
+.work picture {
+  display: block;
+  height: 100%;
+}
+
+.work img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-overlay);
+  color: var(--white);
+  opacity: 0;
+  transition: opacity 0.2s;
+  text-align: center;
+}
+
+.work:hover .work__overlay,
+.work:focus-within .work__overlay {
+  opacity: 1;
+}
+
+.work__plus {
+  display: grid;
+  place-items: center;
+  background: var(--color-teal);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.work__title {
+  font: 400 18px var(--font-heading);
+  text-transform: uppercase;
+}
+
+.work__category {
+  color: var(--color-teal);
+}
+
+.work__line {
+  width: 25px;
+  height: 2px;
+  background: var(--color-accent);
+}
+
 @include mq(md) {
-.work { aspect-ratio: 1 / .79; }
+  .work {
+    aspect-ratio: 1 / 0.79;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-.work__overlay { transition: none; }
+  .work__overlay {
+    transition: none;
+  }
 }
