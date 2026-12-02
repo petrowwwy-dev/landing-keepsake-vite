@@ -4,7 +4,12 @@
 .post img { width: 96px; height: 96px; object-fit: cover; flex-shrink: 0; }
 .post div { min-width: 0; }
 .post small { color: var(--color-muted); }
-.post h3 { margin: 5px 0; }
+.post h3 {
+  margin: 5px 0;
+  font-size: 17px;
+  letter-spacing: 1.5px;
+  line-height: 23px;
+}
 .post summary { color: var(--color-accent); cursor: pointer; }
 @include mq(md) {
 .post img { width: 150px; height: 150px; }
@@ -12,7 +17,7 @@
 @include mq(lg) {
 .posts { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-.post h3 { font-size: 17px; letter-spacing: 1.5px; line-height: 23px; }
+
 .post small, .post summary { font: 400 12px var(--font-heading); letter-spacing: 1px; text-transform: uppercase; }
 .post p { font-size: 13px; }
 @include mq(lg) {

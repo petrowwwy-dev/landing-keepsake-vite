@@ -23,8 +23,10 @@ jobs:
           if ! git diff --cached --quiet; then git commit -m "chore: synchronize npm lockfile"; git push; fi
       - name: Format and fix styles
         run: |
-          npx stylelint "src/**/*.scss" --fix || true
           npm run format
+          npx stylelint "src/**/*.scss" --fix
+          npm run format
+          npx stylelint "src/**/*.scss" --fix
       - name: Check lint
         run: npm run lint
       - name: Build
@@ -33,7 +35,7 @@ jobs:
       - name: Save verified formatting
         if: success()
         run: |
-          git add src scripts package.json README.md vite.config.js postcss.config.js .github .stylelintrc.json .prettierrc
+          git add -A
           if ! git diff --cached --quiet; then git commit -m "style: format source and resolve lint findings"; git push; fi
       - uses: actions/upload-artifact@v4
         if: always()

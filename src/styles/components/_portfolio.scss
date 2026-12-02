@@ -5,7 +5,6 @@
 .filter-input,.sr-only { @include visually-hidden; }
 .works { display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; margin-top: 12px; }
 .filter-input--all:checked ~ .works .work:nth-child(n+6) { display: none; }
-.filter-input--all:checked ~ .filter-input--more:checked ~ .works .work { display: block; }
 .load { display: flex; margin: 24px auto 0; width: 100%; }
 .load span:last-child,.filter-input--more:checked ~ .load span:first-child { display: none; }
 .filter-input--more:checked ~ .load span:last-child { display: inline; }
@@ -52,3 +51,5 @@
 @include mq(lg) {
 .filter-input--all:checked ~ .load { cursor: default; }
 }
+
+.filter-input--all:checked ~ .filter-input--more:checked ~ .works .work { display: block; }
