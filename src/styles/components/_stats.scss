@@ -1,23 +1,40 @@
 @use "../abstracts" as *;
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-  padding-block: 24px;
+  padding-block: 30px;
   border-block: 1px solid var(--color-border);
   text-align: center;
   margin-top: var(--section-spacing);
+
+  &__value {
+    font: 300 38px var(--font-heading);
+    color: var(--color-text-dark);
+  }
+
+  &__label {
+    color: var(--color-muted);
+  }
+
+  @include mq(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include mq(lg) {
+    padding-block: 24px;
+  }
 }
-.stats__value { font: 300 38px var(--font-heading); color: var(--color-text-dark); }
-.stats__label { color: var(--color-muted); }
+
 @include mq(md) {
-
-.stats__value { font-size: 40px; }
-}
-@include mq(lg) {
-.stats__value { font-size: 48px; }
+  .stats__value {
+    font-size: 40px;
+  }
 }
 
 @include mq(lg) {
-
+  .stats__value {
+    font-size: 48px;
+  }
 }
