@@ -1,21 +1,20 @@
 doctype html
 html(lang="en")
-    head
-        block meta
-            meta(charset="utf-8")
-            meta(name="viewport" content="width=device-width, initial-scale=1")
-        block title
-            title Vite Pug Template
-        block fonts
-        block main-scripts
-        block styles
-            link(rel="stylesheet" href="/src/styles/main.scss")
-    body
-        block data
-        block header
-            header.page-header header
-        block content
-            main.page-main content
-        block footer
-            footer.page-footer footer
-        block add-scripts
+  head
+    block meta
+      meta(charset="UTF-8")
+      meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    block title
+      title Keepsake
+    block styles
+      link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans:wght@300;400;700&family=Oswald:wght@300;400;700&display=swap")
+      link(rel="stylesheet" href="/src/styles/main.scss")
+  body(id="top")
+    include ../data/data.pug
+    include ../mixins/ui.pug
+    include ../components/header.pug
+    main
+      block content
+    include ../components/footer.pug
+    a.back-top(href="#top" aria-label="Back to top") ↑
+    block scripts

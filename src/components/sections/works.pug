@@ -1,0 +1,14 @@
+section.section.container(id="portfolio")
+  h2 Our awesome works
+  each category, i in categories
+    input.filter-input(type="radio" name="filter" id=category checked=i === 0)
+  div.filters
+    each category in categories
+      label(for=category)= category.charAt(0).toUpperCase() + category.slice(1)
+  input.filter-input(type="checkbox" id="more")
+  div.works
+    each work in works
+      +work-card(work)
+  label.button.secondary.load(for="more")
+    span Load more works
+    span Show less

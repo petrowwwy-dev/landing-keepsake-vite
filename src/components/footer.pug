@@ -1,5 +1,55 @@
-footer.footer
-    .footer-outer
-        .footer-inner
-            include logo
-            h4 Приєднуйся і живи зі мною у світі солодощів!
+footer(id="contact")
+  div(class="container")
+    div(class="footer-top")
+      div(class="footer-links")
+        div
+          h3
+            | Studio
+          a(href="#about")
+            | About us
+          a(href="#portfolio")
+            | Our works
+          a(href="#blog")
+            | Journal
+        div
+          h3
+            | Services
+          a(href="#about")
+            | Web design
+          a(href="#about")
+            | Motion video
+          a(href="#about")
+            | Print design
+      div(class="newsletter")
+        h3
+          | Newsletter
+        p
+          | Fresh case studies and design notes.
+        form(action="#subscribed")
+          div(class="email-row")
+            label(class="sr-only" for="email")
+              | Email address
+            input(id="email" type="email" placeholder="Your email address" required aria-describedby="email-error")
+            button(class="button" type="submit")
+              | Subscribe
+          p(id="email-error")
+            | Please enter a valid email address.
+          label(class="consent")
+            input(type="checkbox" required)
+            | I agree to the privacy policy.
+        p(id="subscribed" role="status")
+          | You're in! This is a demonstration; no email was sent.
+    div(class="footer-bottom")
+      p
+        | © 2026 Keepsake. All rights reserved.
+      div(class="social")
+        a(href="https://www.rssboard.org/" aria-label="RSS")
+          | rss
+        a(href="https://www.facebook.com/" aria-label="Facebook")
+          | f
+        a(href="https://twitter.com/" aria-label="Twitter")
+          | tw
+        a(href="https://dribbble.com/" aria-label="Dribbble")
+          | dr
+        a(href="https://www.pinterest.com/" aria-label="Pinterest")
+          | p

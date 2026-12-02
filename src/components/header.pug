@@ -1,4 +1,47 @@
-header.header
-    .header-inner
-        include logo
-        include navigation
+header(class="header")
+  div(class="container header-inner")
+    a(class="logo" href="#home")
+      span
+        | K
+      | eepsake
+    nav(class="navigation" aria-label="Main navigation")
+      each item, i in navigation
+
+        a(href=item.href aria-current=i === 0 ? "page" : undefined)= item.label
+      a(class="button heart" href="#portfolio" aria-label="Favourites")
+        svg(viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true")
+          path(d="M12 21 3 12C-2 5 7 1 12 8 17 1 26 5 21 12Z")
+    button(class="burger" popovertarget="mobile-menu" aria-controls="mobile-menu" aria-label="Open menu")
+      span
+      span
+      span
+  nav(id="mobile-menu" popover aria-label="Mobile navigation")
+    button(class="menu-close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu" aria-controls="mobile-menu")
+      | ×
+    each item, i in navigation
+
+      a(href=item.href aria-current=i === 0 ? "page" : undefined)= item.label
+    a(class="button" href="#contact")
+      | Contact us
+    a(class="button secondary" href="#portfolio")
+      | Favourites
+    div(class="menu-contacts")
+      p
+        | Say hello
+      p
+        a(href="mailto:hello@keepsake.studio")
+          | hello@keepsake.studio
+      p
+        a(href="tel:+442079460000")
+          | +44 20 7946 0000
+      div(class="social")
+        a(href="https://www.rssboard.org/" aria-label="RSS")
+          | rss
+        a(href="https://www.facebook.com/" aria-label="Facebook")
+          | f
+        a(href="https://twitter.com/" aria-label="Twitter")
+          | tw
+        a(href="https://dribbble.com/" aria-label="Dribbble")
+          | dr
+        a(href="https://www.pinterest.com/" aria-label="Pinterest")
+          | p

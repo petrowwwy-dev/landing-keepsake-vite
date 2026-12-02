@@ -1,0 +1,25 @@
+mixin btn(label, href, secondary=false)
+  a.button(class={secondary: secondary} href=href)&attributes(attributes)
+    if block
+      block
+    else
+      = label
+mixin icon(name)
+  case name
+    when "heart"
+      svg(viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true")
+        path(d="M12 21 3 12C-2 5 7 1 12 8 17 1 26 5 21 12Z")
+    default
+      span(aria-hidden="true") +
+mixin picture(image, alt, width, height, eager=false)
+  picture
+    img(src="/landing-keepsake-vite/images/" + image alt=alt width=width height=height loading=eager ? undefined : "lazy" decoding="async")&attributes(attributes)
+mixin work-card(work)
+  article.work(data-category=work.category)
+    a(href="#contact")
+      +picture(work.image, work.title, 715, 564)
+      span.overlay
+        span.plus +
+        strong= work.title
+        span.line
+        small= work.category.charAt(0).toUpperCase() + work.category.slice(1)
