@@ -6,11 +6,9 @@ header(class="header")
       | eepsake
     nav(class="navigation" aria-label="Main navigation")
       each item, i in navigation
-
         a(href=item.href aria-current=i === 0 ? "page" : undefined)= item.label
       a(class="button heart" href="#portfolio" aria-label="Favourites")
-        svg(viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true")
-          path(d="M12 21 3 12C-2 5 7 1 12 8 17 1 26 5 21 12Z")
+        +icon("heart")
     button(class="burger" popovertarget="mobile-menu" aria-controls="mobile-menu" aria-label="Open menu")
       span
       span
@@ -19,7 +17,6 @@ header(class="header")
     button(class="menu-close" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu" aria-controls="mobile-menu")
       | ×
     each item, i in navigation
-
       a(href=item.href aria-current=i === 0 ? "page" : undefined)= item.label
     a(class="button" href="#contact")
       | Contact us
